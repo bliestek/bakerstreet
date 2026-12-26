@@ -18,4 +18,4 @@ Casebooks are saved in the browser on each device and are not sent anywhere.
 
 ## Where the clue text comes from
 
-`clues.json` was checked in December 2026 against the copy in [ACalderwood93/Sherlock-API](https://github.com/ACalderwood93/Sherlock-API), which uses the same numbering. That replaced 37 clues that had been entered wrongly (221, 930 to 940 and 960 to 984).
+`clues.json` was checked in December 2026 against the copy in [ACalderwood93/Sherlock-API](https://github.com/ACalderwood93/Sherlock-API), which uses the same numbering. That replaced 37 clues that had been entered wrongly (221, 930 to 940 and 960 to 984). Clues 14 to 54 and 925 to 983 were then checked against photos of the printed book where legible. Clue 35 differs between printings, and the printed book's version is used here.
