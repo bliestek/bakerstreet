@@ -36,7 +36,7 @@
   --fog-0: #2e060b; --fog-1: #8a2a2e; --far: #5d1219; --near: #1b0406; --edge: #360a10; --pane: #360a10; --moon: #f3c9bd;
 }
 
-* { box-sizing: border-box; min-width: 0; }
+*, html { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html { background: var(--field); -webkit-text-size-adjust: 100%; }
 body {
@@ -150,9 +150,30 @@ dialog h2 { font: 400 28px/1.1 var(--display); margin-bottom: 10px; }
 }
 #toast button { font-weight: 700; text-decoration: underline; padding: 0 8px; }
 
-/* Short phones: everything on one screen matters more than the view */
-@media (max-height: 740px) { #street { height: 100px; } #number { height: 60px; font-size: 50px; line-height: 60px; } }
-@media (max-height: 640px) { #street { height: 72px; } #dial { padding-block: 4px 10px; } #keys { gap: 6px; } #keys button { height: 44px; } #number { height: 48px; font-size: 42px; line-height: 48px; } .primary { min-height: 48px; } }
+/* On a phone the whole keypad screen fits without scrolling. The street gives up its height first, then the keys. */
+@media (max-width: 899px) and (min-height: 440px) {
+  html:has(body.dialling) { height: 100vh; height: 100dvh; }
+  body.dialling { height: 100%; min-height: 0; }
+  .dialling main { min-height: 0; }
+  .dialling #lookup { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
+  .dialling #street { flex: 1 100 170px; height: auto; min-height: 56px; max-height: 210px; }
+  .dialling #dial { flex: 0 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+  .dialling #dial > * { flex: none; }
+  .dialling #dial #keys { flex: 0 1 240px; min-height: 154px; grid-auto-rows: minmax(0, 1fr); }
+  .dialling #keys button { height: auto; min-height: 0; }
+}
+@media (max-height: 740px) {
+  #dial { padding-block: 6px 12px; }
+  #number { height: 56px; font-size: 46px; line-height: 56px; }
+  #hint { min-height: 24px; }
+  .primary { min-height: 50px; }
+}
+@media (max-height: 580px) {
+  #dial { padding-block: 2px 8px; }
+  #number { height: 44px; font-size: 38px; line-height: 44px; }
+  #keys { gap: 6px; margin-bottom: 8px; }
+  #reveal { min-height: 46px; }
+}
 
 /* Side by side when there is room */
 @media (min-width: 900px) {

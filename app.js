@@ -130,6 +130,7 @@ $('dial').addEventListener('submit', e => {
 
 function cover() {
   shown = null;
+  fit();
   $('clue').hidden = true;
   $('dial').hidden = false;
   input.value = '';
@@ -364,9 +365,15 @@ $('new-case').addEventListener('submit', e => {
 
 /* ---------- Page ---------- */
 
+// The keypad screen is sized to fit the phone; clues and the casebook scroll as normal.
+function fit() {
+  document.body.classList.toggle('dialling', document.body.dataset.view === 'lookup' && !shown);
+}
+
 function go(view) {
   const changed = document.body.dataset.view !== view;
   document.body.dataset.view = view;
+  fit();
   for (const b of document.querySelectorAll('nav button')) {
     if (b.dataset.go === view) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
