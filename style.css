@@ -93,7 +93,6 @@ main > section { flex: 1; }
 .sub { color: var(--ink-soft); font-size: 16px; }
 .statement { font-size: 21px; line-height: 1.42; margin: 14px 0; overflow-wrap: break-word; }
 .follow { font-weight: 700; margin-bottom: 12px; }
-.warn { border: 1px solid var(--accent); border-radius: 4px; padding: 10px 12px; margin: 12px 0; font-size: 16px; line-height: 1.4; }
 .riddle { padding: 12px 0; border-top: 1px solid var(--rule); }
 .riddle p { font-size: 20px; line-height: 1.35; overflow-wrap: break-word; }
 .riddle small, .field label { display: block; font-size: 15px; color: var(--ink-soft); }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parseClue, groupRiddles, repeatedClues } from '../parse.js';
+import { parseClue, groupRiddles } from '../parse.js';
 
 const clues = JSON.parse(readFileSync(new URL('../clues.json', import.meta.url)));
 
@@ -55,8 +55,11 @@ test('riddle parts from different clues join up and show what is missing', () =>
   assert.deepEqual(groupRiddles([{ n: 4 }], clues)[0].missing, [1, 2]);
 });
 
-test('repeated clues are reported against each other', () => {
-  const r = repeatedClues(clues);
-  assert.deepEqual(r.get(931), [951, 971]);
-  assert.equal(r.has(1), false);
+test('no clue text is entered under two numbers', () => {
+  const seen = new Map();
+  for (const [n, text] of Object.entries(clues)) {
+    if (parseClue(text).kind === 'none') continue;
+    assert.ok(!seen.has(text), `clues ${seen.get(text)} and ${n} are the same`);
+    seen.set(text, n);
+  }
 });

@@ -1,4 +1,4 @@
-import { parseClue, groupRiddles, repeatedClues } from './parse.js';
+import { parseClue, groupRiddles } from './parse.js';
 
 const PLACES = ['Bank', "Boar's Head", 'Carriage Depot', 'Chemist', 'Docks', 'Hotel', 'Locksmith', 'Museum',
   'Newsagent', 'Park', 'Pawnbroker', 'Scotland Yard', 'Theatre', 'Tobacconist'];
@@ -31,7 +31,6 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 /* ---------- Saved state ---------- */
 
 let clues = null;
-let repeats = new Map();
 let shown = null; // number of the clue on screen
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -181,12 +180,6 @@ function renderClue() {
         answerField(entry, i, 'clue')))));
   } else {
     body.push(el('p', { className: 'statement' }, clue.text));
-  }
-
-  const same = repeats.get(n);
-  if (same) {
-    body.push(el('p', { className: 'warn' },
-      `Check this one in the paper clue book. The app has the same text under ${same.join(' and ')}, so it may have been copied in wrongly.`));
   }
 
   body.push(
@@ -396,7 +389,6 @@ async function fetchClues() {
     const res = await fetch('./clues.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     clues = await res.json();
-    repeats = repeatedClues(clues);
     hint();
     render();
   } catch (err) {

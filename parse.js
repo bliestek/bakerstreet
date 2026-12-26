@@ -76,21 +76,6 @@ export function parseClue(raw) {
   return { kind: 'riddle', category: category(head[1]), total, parts };
 }
 
-// Clues whose text is printed under more than one number. In the clue file these are
-// almost certainly copying mistakes, so the page asks players to check the book.
-export function repeatedClues(clues) {
-  const byText = new Map();
-  for (const [n, text] of Object.entries(clues)) {
-    if (parseClue(text).kind === 'none') continue;
-    byText.set(text, [...(byText.get(text) ?? []), Number(n)]);
-  }
-  const repeats = new Map();
-  for (const numbers of byText.values()) {
-    if (numbers.length > 1) numbers.forEach(n => repeats.set(n, numbers.filter(m => m !== n)));
-  }
-  return repeats;
-}
-
 // Groups the riddles found in a case so that "Killer, part 1" and "Killer, part 2" sit together.
 export function groupRiddles(found, clues) {
   const groups = new Map();

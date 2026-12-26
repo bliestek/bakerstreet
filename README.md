@@ -16,6 +16,6 @@ Casebooks are saved in the browser on each device and are not sent anywhere.
     npm start        # then open http://localhost:8000
     npm test         # needs Node 20 or later
 
-## Clues to check
+## Where the clue text comes from
 
-Clues 930 to 984 and 992 contain blocks of repeated text, as do 221 and 226, so some of them were probably copied in wrongly. The app asks players to check the paper book for these. Correcting `clues.json` makes the notice disappear by itself.
+`clues.json` was checked in December 2026 against the copy in [ACalderwood93/Sherlock-API](https://github.com/ACalderwood93/Sherlock-API), which uses the same numbering. That replaced 37 clues that had been entered wrongly (221, 930 to 940 and 960 to 984).
