@@ -1,250 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>221b Baker Street Clues</title>
-  <!-- Add Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #2c3e50;
-      color: #ecf0f1;
-      font-family: 'Roboto', sans-serif;
-      padding: 20px;
-    }
-
-    h1 {
-      color: #f39c12;
-      margin-bottom: 30px;
-    }
-
-    .form-label {
-      font-weight: bold;
-    }
-
-    #info-container, #saved-clues-container {
-      margin-top: 20px;
-      background-color: #34495e;
-      padding: 15px;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    input {
-      background-color: #34495e;
-      color: #ecf0f1;
-      border: none;
-      border-radius: 5px;
-      padding: 10px;
-      margin-bottom: 15px;
-    }
-
-    input:focus {
-      outline: none;
-      box-shadow: 0 0 5px #f39c12;
-    }
-
-    .btn-reset {
-      margin-top: 10px;
-      background-color: #e74c3c;
-      color: #ecf0f1;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 5px;
-      cursor: pointer;
-      display: block;
-      width: 100%;
-    }
-
-    .btn-reset:hover {
-      background-color: #c0392b;
-    }
-
-    .countdown {
-      font-size: 1.2rem;
-      color: #f39c12;
-      margin-top: 10px;
-    }
-
-    .remove-btn {
-      background-color: #e74c3c;
-      color: #ecf0f1;
-      border: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      margin-left: 10px;
-    }
-
-    .remove-btn:hover {
-      background-color: #c0392b;
-    }
-
-    .saved-clues-title {
-      margin-top: 20px; /* Add extra spacing above the title */
-      font-size: 1rem; /* Match the font size of "Clue Number:" */
-      font-weight: bold;
-    }
-
-    .version {
-      font-size: 10pt;
-      color: #bdc3c7;
-      text-align: center;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="utf-8">
+<title>Baker Street clues</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Look up clues for the 221B Baker Street board game and keep a casebook as you go.">
+<meta name="theme-color" content="#7c0f18" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#33070c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Baker Street">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="text-center">
+<body data-view="lookup">
 
-  <h1>221b Baker Street Clues</h1>
+<header>
+  <h1>Baker Street clues</h1>
+  <button id="case-button" type="button" aria-haspopup="dialog">
+    <span id="case-name">First case</span>
+    <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  </button>
+</header>
 
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-md-6">
-        <label for="numberInput" class="form-label">Clue Number:</label>
-        <input type="text" id="numberInput" class="form-control" placeholder="Type a number...">
-        <div class="countdown" id="countdown"></div>
-        <div id="info-container" class="mt-3"></div>
+<main>
+  <section id="lookup" aria-label="Look up a clue">
+    <svg id="street" viewBox="0 0 600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fog-0"/><stop offset="1" class="fog-1"/></linearGradient>
+        <g id="house">
+          <path class="near" d="M0 170V58H8V34H16V28H22V34H26V28H32V34H40V58H86V170Z"/>
+          <path class="edge" d="M0 58H86V62H0Z"/>
+          <path class="pane" d="M12 72h16v24H12zM36 72h16v24H36zM60 72h16v24H60zM12 108h16v28H12zM36 108h16v28H36zM60 108h16v28H60z"/>
+        </g>
+      </defs>
+      <rect width="600" height="170" fill="url(#fog)"/>
+      <circle class="moon" cx="156" cy="40" r="15"/>
+      <path class="far" d="M0 170V96H40V84H52V96H84V74H92V66H98V74H128V100H170V62L178 40 186 62V100H214V88H262V78H270V88H300V104H336V80H344V72H350V80H384V98H420V86H470V76H478V86H514V102H548V82H600V170Z"/>
+      <use href="#house" x="4"/><use href="#house" x="90"/>
+      <use href="#house" x="440"/><use href="#house" x="526"/>
+      <g transform="translate(184)">
+        <path class="near" d="M0 170V40H10V16H20V8H27V16H33V8H40V16H50V40H166V16H176V8H183V16H189V8H196V16H206V40H216V170Z"/>
+        <path class="edge" d="M-4 40H220V46H-4Z"/>
+        <path class="pane" d="M16 58h22v32H16zM52 58h22v32H52zM178 58h22v32H178zM16 106h22v36H16zM52 106h22v36H52zM178 106h22v36H178z"/>
+        <path class="lit" d="M92 54h68v40H92z"/>
+        <!-- the detective at the window -->
+        <path class="near" d="M106 94c1-9 7-12 13-13l1-4c-4-3-5-7-5-11l-5 1c2-7 8-11 16-11s13 4 15 10l4 3-5 1 1 4 3 5-3 1v4c0 2-2 3-5 3l1 1c6 1 9 3 10 7z"/>
+        <path class="pipe" d="M138 81q8 0 9 5h5v-5"/>
+        <path class="door" d="M104 170v-46q0-18 22-18t22 18v46Z"/>
+        <path class="fan" d="M108 126q2-16 18-16t18 16z"/>
+        <text x="126" y="145" text-anchor="middle">221B</text>
+      </g>
+      <g class="lamp"><circle cx="420" cy="86" r="22" opacity=".28"/><path class="near" d="M418 100h4v70h-4zM411 97h18v4h-18z"/><path class="lit" d="M412 78h16l-3 19h-10z"/><path class="near" d="M410 78l10-9 10 9z"/></g>
+    </svg>
+
+    <form id="dial" autocomplete="off">
+      <label for="number">Clue number</label>
+      <input id="number" inputmode="none" maxlength="4" aria-describedby="hint" autocomplete="off">
+      <p id="hint" role="status"></p>
+      <div id="keys">
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="word">Clear</button><button type="button" data-key="0">0</button>
+        <button type="button" data-key="back" aria-label="Delete last digit"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><path d="M9 2h17v16H9L2 10zM14 7l6 6M20 7l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       </div>
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-md-6">
-        <h3 class="saved-clues-title">Saved Clues:</h3>
-        <div id="saved-clues-container" class="mt-3"></div>
-        <button class="btn-reset" onclick="resetClues()">Reset</button>
-      </div>
-    </div>
-  </div>
+      <button id="reveal" type="submit" class="primary">Reveal clue</button>
+    </form>
 
-  <div class="version">
-    Version 1.1
-  </div>
+    <article id="clue" tabindex="-1" hidden></article>
+  </section>
 
-  <!-- Add Bootstrap JS -->
-  <script>
-    let countdownTimer;
-    let currentClue = null;
+  <section id="casebook" aria-label="Casebook"></section>
+</main>
 
-    // Load saved clues from localStorage on page load
-    document.addEventListener("DOMContentLoaded", () => {
-      const savedClues = JSON.parse(localStorage.getItem("savedClues")) || [];
-      const savedCluesContainer = document.getElementById("saved-clues-container");
-      savedClues.forEach(clue => addSavedClueToDOM(clue));
-    });
+<nav aria-label="Views">
+  <button type="button" data-go="lookup">Look up</button>
+  <button type="button" data-go="casebook">Casebook <span id="count"></span></button>
+</nav>
 
-    document.getElementById("numberInput").addEventListener("input", () => {
-      const enteredNumber = document.getElementById("numberInput").value.trim();
-      const countdownElement = document.getElementById("countdown");
-      const infoContainer = document.getElementById("info-container");
+<dialog id="cases" aria-labelledby="cases-title">
+  <h2 id="cases-title">Your cases</h2>
+  <ul id="case-list"></ul>
+  <form id="new-case">
+    <label for="new-name">Start a new case</label>
+    <div class="row"><input id="new-name" maxlength="60" placeholder="Name on the case card" autocomplete="off"><button class="primary">Start</button></div>
+  </form>
+  <button type="button" id="close-cases">Close</button>
+</dialog>
 
-      // Clear any existing countdown
-      clearTimeout(countdownTimer);
-      countdownElement.textContent = "";
+<div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 
-      if (!enteredNumber) {
-        infoContainer.innerHTML = "";
-        return;
-      }
-
-      // Start a 3-second countdown
-      let secondsLeft = 3;
-      countdownElement.textContent = `Displaying clue in ${secondsLeft}...`;
-      countdownTimer = setInterval(() => {
-        secondsLeft--;
-        if (secondsLeft > 0) {
-          countdownElement.textContent = `Displaying clue in ${secondsLeft}...`;
-        } else {
-          clearInterval(countdownTimer);
-          countdownElement.textContent = "";
-          saveCurrentClue();
-          displayInfo(enteredNumber);
-        }
-      }, 1000);
-    });
-
-    function displayInfo(enteredNumber) {
-      const infoContainer = document.getElementById("info-container");
-
-      // Fetch the clues from the JSON file
-      fetch('./clues.json')
-        .then(response => {
-          if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-          }
-          return response.json();
-        })
-        .then(clues => {
-          const clueText = clues[enteredNumber] || 'No clue available.';
-          currentClue = `Clue #${enteredNumber}: ${clueText}`;
-
-          // Display the clue in the active clue box
-          infoContainer.innerHTML = `<p>${currentClue}</p>`;
-        })
-        .catch(error => {
-          console.error('Error fetching or parsing clues:', error);
-          infoContainer.innerHTML = `<p style="color: red;">Error loading clue. Please try again.</p>`;
-        });
-    }
-
-    function saveCurrentClue() {
-      if (currentClue) {
-        const savedClues = JSON.parse(localStorage.getItem("savedClues")) || [];
-        if (!savedClues.includes(currentClue)) {
-          savedClues.push(currentClue);
-          localStorage.setItem("savedClues", JSON.stringify(savedClues));
-          addSavedClueToDOM(currentClue);
-        }
-        currentClue = null; // Reset current clue after saving
-      }
-    }
-
-    function addSavedClueToDOM(clue) {
-      const savedCluesContainer = document.getElementById("saved-clues-container");
-      const clueElement = document.createElement("div");
-      clueElement.className = "d-flex justify-content-between align-items-center";
-
-      // Create a span for the clue text
-      const clueTextElement = document.createElement("span");
-      clueTextElement.textContent = clue;
-
-      // Create a remove button
-      const removeButton = document.createElement("button");
-      removeButton.className = "remove-btn";
-      removeButton.textContent = "Remove";
-
-      // Bind the click event to the remove button
-      removeButton.addEventListener("click", () => removeClue(clueElement, clue));
-
-      // Append the clue text and remove button to the clue element
-      clueElement.appendChild(clueTextElement);
-      clueElement.appendChild(removeButton);
-
-      // Append the clue element to the saved clues container
-      savedCluesContainer.appendChild(clueElement);
-    }
-
-    function removeClue(clueElement, clue) {
-      // Remove the clue from localStorage
-      const savedClues = JSON.parse(localStorage.getItem("savedClues")) || [];
-      const updatedClues = savedClues.filter(savedClue => savedClue !== clue);
-      localStorage.setItem("savedClues", JSON.stringify(updatedClues));
-
-      // Remove the clue element from the DOM
-      clueElement.remove();
-    }
-
-    function resetClues() {
-      const infoContainer = document.getElementById("info-container");
-      const savedCluesContainer = document.getElementById("saved-clues-container");
-      const countdownElement = document.getElementById("countdown");
-      infoContainer.innerHTML = "";
-      savedCluesContainer.innerHTML = "";
-      countdownElement.textContent = "";
-      localStorage.removeItem("savedClues");
-      currentClue = null;
-    }
-  </script>
-
+<script type="module" src="app.js"></script>
 </body>
 </html>
